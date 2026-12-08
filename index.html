@@ -1,10 +1,88 @@
  <!DOCTYPE html>
 <html>
 <head>
+<!-- Modern Google Fonts (Poppins for English & Cairo for Arabic) -->
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <style>
+  @import url('https://googleapis.com');
+
+  body, button, input, select, textarea {
+    font-family: 'Poppins', 'Cairo', sans-serif !important;
+  }
+
+  /* Make all h2 and h3 extra bold like <strong> */
+  h2, h3 {
+    font-weight: 800 !important;
+  }
+  /* --- Glass Navbar --- */
+  .navbar {
+    position: sticky;
+    top: 15px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: inherit;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+  }
+
+  body.dark-mode .nav-links a:hover {
+    background-color: rgba(62, 39, 35, 0.15);
+  }
+
+  /* Responsive Navbar for Mobile */
+  @media (max-width: 600px) {
+    .navbar {
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+    }
+    .nav-links {
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-links a {
+      font-size: 14px;
+      padding: 5px 10px;
+    }
+  }
+
+
     :root {
       --text-color: #ffffff;
       --accent-color: #ffffff;
@@ -205,9 +283,23 @@
 
   <!-- Start of Glass Box -->
   <div class="glass-container">
-    <img src="your website.png" alt="the logo" width="300">
-    <button id="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+  <!-- Glass Navigation Bar -->
+  <nav class="navbar">
+    <a href="#" style="display: flex; align-items: center;">
+      <img src="your website.png" alt="Logo" style="height: 40px; width: auto;">
+    </a>
 
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <button id="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+  </nav>
+
+<title>your_website</title>
 <h1>you can go anywhere from this sight</h1>
 <h2>for daily using:</h2>
 <h3>for youtube go here:</h3>
@@ -539,7 +631,121 @@ Radio Garden
 ">Quizlet
 </button>
 </a>
-  </div> <!-- End of Glass Box -->
+  <h3>for WolframAlpha go here:</h3>
+<h5>"A tool for solving complex math problems step by step"</h5>
+<a href=https://www.wolframalpha.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">WolframAlpha
+</button>
+</a>
+<h3>for Desmos go here:</h3>
+<h5>"Advanced graphing calculator for plotting geometric functions and equations"</h5>
+<a href=https://www.desmos.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Desmos
+</button>
+</a>
+<h2>for pictures and logos go here:</h2>
+<h3>for Unsplash go here:</h3>
+<h5>"Free, high-quality professional images for backgrounds and websites"</h5>
+<a href=https://unsplash.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Unsplash
+</button>
+</a>
+<h3>for Flaticon go here:</h3>
+<h5>"Millions of colorful icons in PNG and SVG format"</h5>
+<a href=https://www.flaticon.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Flaticon
+</button>
+</a>
+<h3>for Pexels go here:</h3>
+<h5>"A huge library of free, royalty-free images and videos"</h5>
+<a href=https://www.pexels.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Pexels
+</button>
+</a>
+<h3>for Coolors go here:</h3>
+<h5>"Generate harmonious color palettes for your designs with the click of a ruler"</h5>
+<a href=https://coolors.co/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Coolors
+</button>
+</a>
+<h3>for CSS Glass go here:</h3>
+<h5>"Generate and directly copy the code for the transparent glass layer"</h5>
+<a href=https://css.glass/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">CSS Glass
+</button>
+</a>
+
+</div> <!-- End of Glass Box -->
 
   <!-- Back to Top Button -->
   <button id="back-to-top" onclick="scrollToTop()" title="Back to top">↑</button>

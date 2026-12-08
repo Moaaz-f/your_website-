@@ -1,0 +1,356 @@
+ <!DOCTYPE html>
+<html>
+<head>
+<!-- Modern Google Fonts (Poppins for English & Cairo for Arabic) -->
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+  @import url('https://googleapis.com');
+
+  body, button, input, select, textarea {
+    font-family: 'Poppins', 'Cairo', sans-serif !important;
+  }
+
+  /* Make all h2 and h3 extra bold like <strong> */
+  h2, h3 {
+    font-weight: 800 !important;
+  }
+  /* --- Glass Navbar --- */
+  .navbar {
+    position: sticky;
+    top: 15px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: inherit;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+  }
+
+  .nav-links a:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+  }
+
+  body.dark-mode .nav-links a:hover {
+    background-color: rgba(62, 39, 35, 0.15);
+  }
+
+  /* Responsive Navbar for Mobile */
+  @media (max-width: 600px) {
+    .navbar {
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+    }
+    .nav-links {
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav-links a {
+      font-size: 14px;
+      padding: 5px 10px;
+    }
+  }
+
+
+    :root {
+      --text-color: #ffffff;
+      --accent-color: #ffffff;
+    }
+
+    body.dark-mode {
+      --text-color: #3e2723;
+      --accent-color: #3e2723;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Feature #5: Custom Text Selection */
+    ::selection {
+      background: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+    body.dark-mode ::selection {
+      background: rgba(62, 39, 35, 0.3);
+      color: #3e2723;
+    }
+
+    /* Feature #4: Top Scroll Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background-color: var(--accent-color);
+      z-index: 9999;
+      transition: width 0.1s ease-out, background-color 0.3s;
+    }
+
+    /* Backgrounds */
+    body {
+      background-image: url('bridge.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-color);
+      margin: 0;
+      padding: 20px;
+      transition: background-image 0.4s ease-in-out, color 0.3s;
+    }
+
+    body.dark-mode {
+      background-image: url('dark-image.jpg');
+    }
+
+    body.dark-mode * {
+      color: var(--text-color) !important;
+    }
+
+    /* Smooth Fade-in Entrance */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Feature #1: Glass Shine Animation */
+    @keyframes glassShine {
+      0% { left: -100%; }
+      50%, 100% { left: 150%; }
+    }
+
+    /* Glassmorphism Container */
+    .glass-container {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    /* Light reflection sweep across the glass */
+    .glass-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+      );
+      transform: skewX(-25deg);
+      animation: glassShine 6s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    /* Button Hover & Click Effects */
+    .glass-container button {
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .glass-container button:hover {
+      transform: translateY(-3px);
+      background-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .glass-container button:active {
+      transform: translateY(0);
+    }
+
+    body.dark-mode .glass-container button:hover {
+      background-color: rgba(62, 39, 35, 0.15);
+    }
+
+    /* Responsive toggle button */
+    #theme-btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-size: 16px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Divider line after every button except the last one */
+    .glass-container button:not(:last-of-type) {
+      border-bottom: 2px solid #ffffff !important;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    body.dark-mode .glass-container button:not(:last-of-type) {
+      border-bottom-color: #000000 !important;
+    }
+
+    /* Feature #6: Floating Back to Top Button */
+    #back-to-top {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid currentColor;
+      color: inherit;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s, transform 0.25s;
+      z-index: 9998;
+    }
+
+    #back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #back-to-top:hover {
+      transform: translateY(-4px);
+    }
+
+    @media (max-width: 600px) {
+      #theme-btn { padding: 8px 14px; font-size: 14px; }
+      img { max-width: 200px; }
+      #back-to-top { bottom: 18px; right: 18px; width: 42px; height: 42px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="progress-bar"></div>
+
+  <!-- Start of Glass Box -->
+  <div class="glass-container">
+  <!-- Glass Navigation Bar -->
+  <nav class="navbar">
+    <a href="#" style="display: flex; align-items: center;">
+      <img src="your website.png" alt="Logo" style="height: 40px; width: auto;">
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <button id="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+  </nav>
+
+
+  <title>About Us</title>
+<h1>we are helping you with this website nothing more!</h1>
+</div> <!-- End of Glass Box -->
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" onclick="scrollToTop()" title="Back to top">↑</button>
+
+  <script>
+    const btn = document.getElementById("theme-btn");
+    const progressBar = document.getElementById("progress-bar");
+    const backToTopBtn = document.getElementById("back-to-top");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const savedTheme = localStorage.getItem("theme");
+
+    // 1. Dark / Light Mode Logic
+    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+      document.body.classList.add("dark-mode");
+      btn.textContent = "☀️ Light Mode";
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark-mode");
+
+      if (document.body.classList.contains("dark-mode")) {
+        localStorage.setItem("theme", "dark");
+        btn.textContent = "☀️ Light Mode";
+      } else {
+        localStorage.setItem("theme", "light");
+        btn.textContent = "🌙 Dark Mode";
+      }
+    }
+
+    // 2. Scroll Progress Bar & Back to Top Visibility
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = scrollPercent + "%";
+
+      if (scrollTop > 200) {
+        backToTopBtn.classList.add("show");
+      } else {
+        backToTopBtn.classList.remove("show");
+      }
+    });
+
+    // 3. Smooth Scroll to Top
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+
+</body>
+</html>
