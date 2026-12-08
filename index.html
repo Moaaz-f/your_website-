@@ -1,0 +1,593 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root {
+      --text-color: #ffffff;
+      --accent-color: #ffffff;
+    }
+
+    body.dark-mode {
+      --text-color: #3e2723;
+      --accent-color: #3e2723;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Feature #5: Custom Text Selection */
+    ::selection {
+      background: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+    body.dark-mode ::selection {
+      background: rgba(62, 39, 35, 0.3);
+      color: #3e2723;
+    }
+
+    /* Feature #4: Top Scroll Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background-color: var(--accent-color);
+      z-index: 9999;
+      transition: width 0.1s ease-out, background-color 0.3s;
+    }
+
+    /* Backgrounds */
+    body {
+      background-image: url('bridge.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-color);
+      margin: 0;
+      padding: 20px;
+      transition: background-image 0.4s ease-in-out, color 0.3s;
+    }
+
+    body.dark-mode {
+      background-image: url('dark-image.jpg');
+    }
+
+    body.dark-mode * {
+      color: var(--text-color) !important;
+    }
+
+    /* Smooth Fade-in Entrance */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Feature #1: Glass Shine Animation */
+    @keyframes glassShine {
+      0% { left: -100%; }
+      50%, 100% { left: 150%; }
+    }
+
+    /* Glassmorphism Container */
+    .glass-container {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    /* Light reflection sweep across the glass */
+    .glass-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+      );
+      transform: skewX(-25deg);
+      animation: glassShine 6s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    /* Button Hover & Click Effects */
+    .glass-container button {
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .glass-container button:hover {
+      transform: translateY(-3px);
+      background-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .glass-container button:active {
+      transform: translateY(0);
+    }
+
+    body.dark-mode .glass-container button:hover {
+      background-color: rgba(62, 39, 35, 0.15);
+    }
+
+    /* Responsive toggle button */
+    #theme-btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-size: 16px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Divider line after every button except the last one */
+    .glass-container button:not(:last-of-type) {
+      border-bottom: 2px solid #ffffff !important;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    body.dark-mode .glass-container button:not(:last-of-type) {
+      border-bottom-color: #000000 !important;
+    }
+
+    /* Feature #6: Floating Back to Top Button */
+    #back-to-top {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid currentColor;
+      color: inherit;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s, transform 0.25s;
+      z-index: 9998;
+    }
+
+    #back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #back-to-top:hover {
+      transform: translateY(-4px);
+    }
+
+    @media (max-width: 600px) {
+      #theme-btn { padding: 8px 14px; font-size: 14px; }
+      img { max-width: 200px; }
+      #back-to-top { bottom: 18px; right: 18px; width: 42px; height: 42px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="progress-bar"></div>
+
+  <!-- Start of Glass Box -->
+  <div class="glass-container">
+    <img src="your website.png" alt="the logo" width="300">
+    <button id="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+
+<h1>you can go anywhere from this sight</h1>
+<h2>for daily using:</h2>
+<h3>for youtube go here:</h3>
+<h5>for waching videos and more</h5>
+<a href=https://www.youtube.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">
+youtube
+</button>
+</a>
+<h3>for WhatsApp go here:</h3>
+<h5>for short messages and calls</h5>
+<a href=https://web.whatsapp.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">WhatsApp 
+</button>
+</a>
+<h3>for Zoom go here:</h3>
+<h5>for meetings</h5>
+<a href=https://web.zoom.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Zoom
+</button>
+</a>
+<h3>for translate go here:</h3>
+<h5>translate from to many languages</h5>
+<a href=https://translate.google.com/?sl=en&tl=ar&op=translate>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">translate
+</button>
+</a>
+<h2>for searsh:</h2>
+<h3>for Wikipedia go here:</h3>
+<h5>for wiki information</h5>
+<a href=https://www.wikipedia.org/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">
+Wikipedia
+</button>
+</a>
+<h3>for Archive go here:</h3>
+<h5>for any thing!</h5>
+<a href=https://archive.org/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Archive
+</button>
+</a>
+<h2><strong>for photo editing:</strong></h2>
+<h3>for Photopea go here:</h3>
+<h5>a mini ps on web</h5>
+<a href=https://www.photopea.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Photopea
+</button>
+</a>
+<h3>for Canva go here:</h3>
+<h5>like PowerPoint</h5>
+<a href=https://www.canva.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Canva
+</button>
+</a>
+<h3>for Cleanup.pictures go here:</h3>
+<h5>for delete an object from a picture</h5>
+<a href=https://cleanup.pictures/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Cleanup.pictures
+</button>
+</a>
+<h3>for Pixlr go here:</h3>
+<h5>edit picture and quick effects</h5>
+<a href=https://www.canva.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Pixlr
+</button>
+</a>
+
+<h2>for listening go here:</h2>
+<h3>for Spotify go here:</h3>
+<h5>songs</h5>
+<a href=https://open.spotify.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Spotify
+</button>
+</a>
+<h3>for Radio Garden go here:</h3>
+<h5>all sounds</h5>
+<a href=https://radio.garden/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">
+Radio Garden
+</button>
+</a>
+<h2>for coding go here:</h2>
+<h3>for W3Schools go here:</h3>
+<h5>The simplest guide to learning HTML, CSS, and JavaScript through experience</h5>
+<a href=https://www.w3schools.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">W3Schools
+</button>
+</a>
+<h3>for MDN Web Docs go here:</h3>
+<h5>The official comprehensive encyclopedia for web developers</h5>
+<a href=https://developer.mozilla.org/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">MDN Web Docs
+</button>
+</a>
+<h3>for freeCodeCamp go here:</h3>
+<h5>A free platform for learning programming and building real projects</h5>
+<a href=https://www.freecodecamp.org/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">freeCodeCamp
+</button>
+</a>
+<h3>for CodePen go here:</h3>
+<h5>A space to write and test website code and view programmers' creations</h5>
+<a href=https://codepen.io/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">CodePen
+</button>
+</a>
+<h3>for GitHub go here:</h3>
+<h5>A free platform for programmers to save code and upload websites</h5>
+<a href=https://github.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">GitHub
+</button>
+</a>
+<h2>for learning go here:</h2>
+<h3>for PhET Simulations go here:</h3>
+<h5>Interactive science experiments in physics, chemistry, and biology</h5>
+<a href=https://phet.colorado.edu/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">PhET Simulations
+</button>
+</a>
+<h3>for Khan Academy go here:</h3>
+<h5>Excellent free tutorials in mathematics, science, and programming</h5>
+<a href=https://www.khanacademy.org/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Khan Academy
+</button>
+</a>
+<h3>for Quizlet go here:</h3>
+<h5>Create flashcards and quick quizzes to memorize terminology</h5>
+<a href=https://quizlet.com/>
+<button style="
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-family: Arial, sans-serif;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+">Quizlet
+</button>
+</a>
+  </div> <!-- End of Glass Box -->
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" onclick="scrollToTop()" title="Back to top">↑</button>
+
+  <script>
+    const btn = document.getElementById("theme-btn");
+    const progressBar = document.getElementById("progress-bar");
+    const backToTopBtn = document.getElementById("back-to-top");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const savedTheme = localStorage.getItem("theme");
+
+    // 1. Dark / Light Mode Logic
+    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+      document.body.classList.add("dark-mode");
+      btn.textContent = "☀️ Light Mode";
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark-mode");
+
+      if (document.body.classList.contains("dark-mode")) {
+        localStorage.setItem("theme", "dark");
+        btn.textContent = "☀️ Light Mode";
+      } else {
+        localStorage.setItem("theme", "light");
+        btn.textContent = "🌙 Dark Mode";
+      }
+    }
+
+    // 2. Scroll Progress Bar & Back to Top Visibility
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = scrollPercent + "%";
+
+      if (scrollTop > 200) {
+        backToTopBtn.classList.add("show");
+      } else {
+        backToTopBtn.classList.remove("show");
+      }
+    });
+
+    // 3. Smooth Scroll to Top
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+
+</body>
+</html>
