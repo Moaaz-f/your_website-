@@ -1,96 +1,25 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
-<!-- Modern Google Fonts (Poppins for English & Cairo for Arabic) -->
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+  <!-- Google Fonts (Poppins & Cairo) -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
 
   <style>
-  @import url('https://googleapis.com');
-
-  body, button, input, select, textarea {
-    font-family: 'Poppins', 'Cairo', sans-serif !important;
-  }
-
-  /* Make all h2 and h3 extra bold like <strong> */
-  h2, h3 {
-    font-weight: 800 !important;
-  }
-  /* --- Glass Navbar --- */
-  .navbar {
-    position: sticky;
-    top: 15px;
-    z-index: 1000;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 24px;
-    margin-bottom: 20px;
-    background: rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 20px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .nav-links a {
-    text-decoration: none;
-    color: inherit;
-    font-weight: 600;
-    font-size: 16px;
-    padding: 6px 12px;
-    border-radius: 8px;
-    transition: background-color 0.25s ease, transform 0.2s ease;
-  }
-
-  .nav-links a:hover {
-    background-color: rgba(255, 255, 255, 0.25);
-    transform: translateY(-2px);
-  }
-
-  body.dark-mode .nav-links a:hover {
-    background-color: rgba(62, 39, 35, 0.15);
-  }
-
-  /* Responsive Navbar for Mobile */
-  @media (max-width: 600px) {
-    .navbar {
-      flex-direction: column;
-      gap: 12px;
-      padding: 14px;
-    }
-    .nav-links {
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .nav-links a {
-      font-size: 14px;
-      padding: 5px 10px;
-    }
-  }
-
-
     :root {
       --text-color: #ffffff;
       --accent-color: #ffffff;
+      --glow-color: rgba(255, 255, 255, 0.18);
     }
 
     body.dark-mode {
       --text-color: #3e2723;
       --accent-color: #3e2723;
+      --glow-color: rgba(62, 39, 35, 0.15);
     }
 
     * {
@@ -101,7 +30,14 @@
       scroll-behavior: smooth;
     }
 
-    /* Feature #5: Custom Text Selection */
+    body, button, input, select, textarea {
+      font-family: 'Poppins', 'Cairo', sans-serif !important;
+    }
+
+    h2, h3 {
+      font-weight: 800 !important;
+    }
+
     ::selection {
       background: rgba(255, 255, 255, 0.35);
       color: #ffffff;
@@ -111,7 +47,45 @@
       color: #3e2723;
     }
 
-    /* Feature #4: Top Scroll Progress Bar */
+    /* Feature: Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      z-index: 99999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    .loader-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Feature: Cursor Glow */
+    #cursor-glow {
+      position: fixed;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      transition: background 0.3s ease;
+    }
+
+    /* Top Scroll Progress Bar */
     #progress-bar {
       position: fixed;
       top: 0;
@@ -133,6 +107,7 @@
       color: var(--text-color);
       margin: 0;
       padding: 20px;
+      min-height: 150vh;
       transition: background-image 0.4s ease-in-out, color 0.3s;
     }
 
@@ -144,33 +119,100 @@
       color: var(--text-color) !important;
     }
 
-    /* Smooth Fade-in Entrance */
+    /* --- Fixed Glass Navbar --- */
+    .navbar {
+      position: sticky;
+      top: 15px;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 24px;
+      margin-bottom: 25px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    body.dark-mode .nav-links a:hover {
+      background-color: rgba(62, 39, 35, 0.15);
+    }
+
+    .nav-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Glassmorphism Container */
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(25px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Feature #1: Glass Shine Animation */
     @keyframes glassShine {
       0% { left: -100%; }
       50%, 100% { left: 150%; }
     }
 
-    /* Glassmorphism Container */
     .glass-container {
       position: relative;
+      z-index: 1;
       overflow: hidden;
       background: rgba(255, 255, 255, 0.15);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 20px;
-      padding: 25px;
+      padding: 30px;
+      margin-bottom: 25px;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
       animation: fadeInUp 0.8s ease-out forwards;
     }
 
-    /* Light reflection sweep across the glass */
     .glass-container::before {
       content: "";
       position: absolute;
@@ -178,65 +220,65 @@
       left: -100%;
       width: 50%;
       height: 100%;
-      background: linear-gradient(
-        120deg,
-        transparent,
-        rgba(255, 255, 255, 0.25),
-        transparent
-      );
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.25), transparent);
       transform: skewX(-25deg);
       animation: glassShine 6s infinite ease-in-out;
       pointer-events: none;
     }
 
-    /* Button Hover & Click Effects */
-    .glass-container button {
-      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-      cursor: pointer;
+    /* Typewriter Cursor */
+    .typewriter-text {
+      font-size: 24px;
+      font-weight: 800;
+      border-inline-end: 3px solid currentColor;
+      padding-inline-end: 5px;
+      animation: blinkCursor 0.75s step-end infinite;
+    }
+    @keyframes blinkCursor {
+      50% { border-color: transparent; }
     }
 
-    .glass-container button:hover {
+    /* Action Buttons inside Glass Container */
+    .action-btn {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: 1px solid currentColor;
+      background: rgba(255, 255, 255, 0.1);
+      color: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+    .action-btn:hover {
       transform: translateY(-3px);
       background-color: rgba(255, 255, 255, 0.25);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
     }
 
-    .glass-container button:active {
-      transform: translateY(0);
+    /* Feature: Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      z-index: 9999;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
     }
 
-    body.dark-mode .glass-container button:hover {
-      background-color: rgba(62, 39, 35, 0.15);
-    }
-
-    /* Responsive toggle button */
-    #theme-btn {
-      padding: 10px 18px;
-      border-radius: 8px;
-      border: 1px solid currentColor;
-      background: transparent;
-      color: inherit;
-      font-size: 16px;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    /* Divider line after every button except the last one */
-    .glass-container button:not(:last-of-type) {
-      border-bottom: 2px solid #ffffff !important;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    body.dark-mode .glass-container button:not(:last-of-type) {
-      border-bottom-color: #000000 !important;
-    }
-
-    /* Feature #6: Floating Back to Top Button */
+    /* Floating Back to Top Button */
     #back-to-top {
       position: fixed;
       bottom: 25px;
@@ -259,30 +301,34 @@
       transition: opacity 0.3s, visibility 0.3s, transform 0.25s;
       z-index: 9998;
     }
-
     #back-to-top.show {
       opacity: 1;
       visibility: visible;
     }
-
     #back-to-top:hover {
       transform: translateY(-4px);
     }
 
     @media (max-width: 600px) {
-      #theme-btn { padding: 8px 14px; font-size: 14px; }
-      img { max-width: 200px; }
-      #back-to-top { bottom: 18px; right: 18px; width: 42px; height: 42px; }
+      .navbar { flex-direction: column; gap: 12px; padding: 14px; }
+      .nav-links { gap: 10px; flex-wrap: wrap; justify-content: center; }
+      .nav-links a { font-size: 14px; padding: 5px 10px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- Cursor Glow -->
+  <div id="cursor-glow"></div>
+
   <!-- Top Scroll Progress Bar -->
   <div id="progress-bar"></div>
 
-  <!-- Start of Glass Box -->
-  <div class="glass-container">
   <!-- Glass Navigation Bar -->
   <nav class="navbar">
     <a href="#" style="display: flex; align-items: center;">
@@ -290,66 +336,291 @@
     </a>
 
     <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a></li>
+      <li><a href="about.html" data-en="About" data-ar="من أنا">About</a></li>
+      <li><a href="services.html" data-en="Services" data-ar="خدماتي">Services</a></li>
+      <li><a href="contact.html" data-en="Contact" data-ar="تواصل معي">Contact</a></li>
     </ul>
 
-    <button id="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    <div class="nav-controls">
+      <button class="nav-btn" id="lang-btn" onclick="toggleLanguage()">🌐 عربي</button>
+      <button class="nav-btn" id="theme-btn" onclick="toggleTheme()">🌙 Dark Mode</button>
+    </div>
   </nav>
 
+  <!-- Main Glass Container -->
+  <div class="glass-container">
+    
 <title>services</title>
 <h1>No services yet!</h1>
-</div> <!-- End of Glass Box -->
+             </div>
 
-  <!-- Back to Top Button -->
-  <button id="back-to-top" onclick="scrollToTop()" title="Back to top">↑</button>
+    <!-- Back to Top Button -->
+  <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
 
   <script>
-    const btn = document.getElementById("theme-btn");
-    const progressBar = document.getElementById("progress-bar");
-    const backToTopBtn = document.getElementById("back-to-top");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const savedTheme = localStorage.getItem("theme");
+    // 1. Preloader
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.style.opacity = '0';
+        preloader.style.visibility = 'hidden';
+      }, 400);
+    });
 
-    // 1. Dark / Light Mode Logic
-    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
-      document.body.classList.add("dark-mode");
-      btn.textContent = "☀️ Light Mode";
-    }
+    // 2. Cursor Glow Effect
+    const cursorGlow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    });
 
-    function toggleTheme() {
-      document.body.classList.toggle("dark-mode");
+    // 3. Scroll Progress Bar & Back to Top Button
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = (scrollTop / scrollHeight) * 100;
+      document.getElementById('progress-bar').style.width = progress + '%';
 
-      if (document.body.classList.contains("dark-mode")) {
-        localStorage.setItem("theme", "dark");
-        btn.textContent = "☀️ Light Mode";
-      } else {
-        localStorage.setItem("theme", "light");
-        btn.textContent = "🌙 Dark Mode";
-      }
-    }
-
-    // 2. Scroll Progress Bar & Back to Top Visibility
-    window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      progressBar.style.width = scrollPercent + "%";
-
+      const backBtn = document.getElementById('back-to-top');
       if (scrollTop > 200) {
-        backToTopBtn.classList.add("show");
+        backBtn.classList.add('show');
       } else {
-        backToTopBtn.classList.remove("show");
+        backBtn.classList.remove('show');
       }
     });
 
-    // 3. Smooth Scroll to Top
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    // 4. Dark Mode with LocalStorage Persistence
+    const themeBtn = document.getElementById('theme-btn');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      updateThemeBtnText();
+    }
+
+    function updateThemeBtnText() {
+      const isDark = document.body.classList.contains('dark-mode');
+      const isAr = document.documentElement.lang === 'ar';
+      if (isDark) {
+        themeBtn.innerText = isAr ? '☀️ الوضع النهاري' : '☀️ Light Mode';
+      } else {
+        themeBtn.innerText = isAr ? '🌙 الوضع الليلي' : '🌙 Dark Mode';
+      }
+    }
+
+    // 5. Language Switcher (EN / AR + RTL/LTR)
+    let currentLang = localStorage.getItem('lang') || 'en';
+    const langBtn = document.getElementById('lang-btn');
+
+    function applyLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      langBtn.innerText = lang === 'ar' ? '🌐 English' : '🌐 عربي';
+
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerText = el.getAttribute(`data-${lang}`);
+      });
+      updateThemeBtnText();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      localStorage.setItem('lang', currentLang);
+      applyLanguage(currentLang);
+      wordIndex = 0; charIndex = 0; isDeleting = false;
+    }
+    applyLanguage(currentLang);
+
+    // 6. Typewriter Effect
+    const words = {
+      en: ["I'm Moaaz Mahmoud,web developer."],
+      ar: ["انا معاذ محمود،مصمم مواقع."]
+    };
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typewriterEl = document.getElementById('typewriter');
+
+    function typeEffect() {
+      const currentWords = words[currentLang];
+      const currentWord = currentWords[wordIndex];
+
+      if (isDeleting) {
+        typewriterEl.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typewriterEl.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 50 : 100;
+
+      if (!isDeleting && charIndex === currentWord.length) {
+        speed = 1500;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % currentWords.length;
+        speed = 400;
+      }
+
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // 7. Copy to Clipboard + Toast Notification
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.innerText = currentLang === 'ar' ? `تم النسخ: ${text}` : `Copied: ${text}`;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2500);
+      });
     }
   </script>
 
 </body>
 </html>
+ </div>
+
+    <!-- Back to Top Button -->
+  <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+
+  <script>
+    // 1. Preloader
+    window.addEventListener('load', () => {
+      const preloader = document.getElementById('preloader');
+      setTimeout(() => {
+        preloader.style.opacity = '0';
+        preloader.style.visibility = 'hidden';
+      }, 400);
+    });
+
+    // 2. Cursor Glow Effect
+    const cursorGlow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    });
+
+    // 3. Scroll Progress Bar & Back to Top Button
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const progress = (scrollTop / scrollHeight) * 100;
+      document.getElementById('progress-bar').style.width = progress + '%';
+
+      const backBtn = document.getElementById('back-to-top');
+      if (scrollTop > 200) {
+        backBtn.classList.add('show');
+      } else {
+        backBtn.classList.remove('show');
+      }
+    });
+
+    // 4. Dark Mode with LocalStorage Persistence
+    const themeBtn = document.getElementById('theme-btn');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      updateThemeBtnText();
+    }
+
+    function updateThemeBtnText() {
+      const isDark = document.body.classList.contains('dark-mode');
+      const isAr = document.documentElement.lang === 'ar';
+      if (isDark) {
+        themeBtn.innerText = isAr ? '☀️ الوضع النهاري' : '☀️ Light Mode';
+      } else {
+        themeBtn.innerText = isAr ? '🌙 الوضع الليلي' : '🌙 Dark Mode';
+      }
+    }
+
+    // 5. Language Switcher (EN / AR + RTL/LTR)
+    let currentLang = localStorage.getItem('lang') || 'en';
+    const langBtn = document.getElementById('lang-btn');
+
+    function applyLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      langBtn.innerText = lang === 'ar' ? '🌐 English' : '🌐 عربي';
+
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.innerText = el.getAttribute(`data-${lang}`);
+      });
+      updateThemeBtnText();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      localStorage.setItem('lang', currentLang);
+      applyLanguage(currentLang);
+      wordIndex = 0; charIndex = 0; isDeleting = false;
+    }
+    applyLanguage(currentLang);
+
+    // 6. Typewriter Effect
+    const words = {
+      en: ["I'm Moaaz Mahmoud,web developer."],
+      ar: ["انا معاذ محمود،مصمم مواقع."]
+    };
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typewriterEl = document.getElementById('typewriter');
+
+    function typeEffect() {
+      const currentWords = words[currentLang];
+      const currentWord = currentWords[wordIndex];
+
+      if (isDeleting) {
+        typewriterEl.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typewriterEl.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 50 : 100;
+
+      if (!isDeleting && charIndex === currentWord.length) {
+        speed = 1500;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % currentWords.length;
+        speed = 400;
+      }
+
+      setTimeout(typeEffect, speed);
+    }
+    typeEffect();
+
+    // 7. Copy to Clipboard + Toast Notification
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const toast = document.getElementById('toast');
+        toast.innerText = currentLang === 'ar' ? `تم النسخ: ${text}` : `Copied: ${text}`;
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2500);
+      });
+    }
+  </script>
+
+</body>
+</html>
+
